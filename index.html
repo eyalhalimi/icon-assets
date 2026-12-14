@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ratchet Dashboard</title>
+<link rel="apple-touch-icon" href="steps-wheel.png">
+<link rel="icon" type="image/png" href="steps-wheel.png">
+<meta name="theme-color" content="#000000">
+<style>
+  body { margin: 0; background: #000; color: #f2f2f2; font: 16px/1.5 -apple-system, system-ui, sans-serif; }
+  main { max-width: 420px; margin: 0 auto; padding: 48px 20px; }
+  img { width: 96px; height: 96px; border-radius: 22px; display: block; }
+  h1 { font-size: 22px; margin: 20px 0 8px; }
+  p { color: #a8a8a8; margin: 0 0 12px; }
+  a { color: #4fb3f6; }
+</style>
+</head>
+<body>
+<main id="m" hidden>
+  <img src="steps-wheel.png" alt="">
+  <h1>Ratchet Dashboard</h1>
+  <p id="t"></p>
+  <p><a id="go" href="#">Open the dashboard</a></p>
+</main>
+<script>
+// A launcher with a home-screen icon. The address to open travels in the part after "#",
+// which the browser never sends to this server. Only Google Apps Script addresses are accepted.
+(function () {
+  var h = new URLSearchParams(location.hash.slice(1));
+  var to = h.get('to') || '', ok = /^https:\/\/script\.google\.com\/macros\/[\w\-\/]+$/.test(to);
+  var m = document.getElementById('m'), t = document.getElementById('t'), go = document.getElementById('go');
+  if (!ok) { m.hidden = false; t.textContent = 'No dashboard address in this link.'; go.hidden = true; return; }
+  if (h.get('setup') === '1') {
+    // Setup visit: stay here so "Add to Home Screen" picks up the icon; the saved address opens the dashboard directly.
+    history.replaceState(null, '', location.pathname + '#to=' + encodeURIComponent(to));
+    m.hidden = false; go.href = to;
+    t.textContent = 'Now choose Share, then Add to Home Screen. The new icon will open the dashboard directly.';
+    return;
+  }
+  location.replace(to);
+})();
+</script>
+</body>
+</html>
